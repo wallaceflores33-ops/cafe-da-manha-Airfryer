@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Café da Manhã Rápido na Airfryer</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700;800;900&family=Open+Sans:wght@400;600&display=swap');
+  *{margin:0;padding:0;box-sizing:border-box;}
+  body{font-family:'Open Sans',sans-serif;background:#fff;color:#222;}
+  h1,h2,h3,h4{font-family:'Montserrat',sans-serif;}
+
+  .hero{background:linear-gradient(135deg,#FF6B00 0%,#FF9A00 50%,#FFD000 100%);padding:70px 20px 60px;text-align:center;position:relative;overflow:hidden;}
+  .hero::before{content:'☕';font-size:200px;position:absolute;top:-30px;right:-20px;opacity:.08;}
+  .hero .badge{display:inline-block;background:#fff;color:#FF6B00;font-family:'Montserrat',sans-serif;font-weight:800;font-size:13px;padding:6px 18px;border-radius:50px;margin-bottom:20px;letter-spacing:1px;text-transform:uppercase;}
+  .hero h1{font-size:clamp(28px,5vw,52px);font-weight:900;color:#fff;line-height:1.15;margin-bottom:18px;text-shadow:0 2px 8px rgba(0,0,0,.15);}
+  .hero h1 span{color:#FFD000;}
+  .hero p{font-size:clamp(15px,2.5vw,20px);color:rgba(255,255,255,.93);max-width:680px;margin:0 auto 32px;line-height:1.6;}
+  .btn-main{display:inline-block;background:#fff;color:#FF6B00;font-family:'Montserrat',sans-serif;font-weight:800;font-size:clamp(15px,2vw,19px);padding:18px 44px;border-radius:50px;text-decoration:none;box-shadow:0 8px 30px rgba(0,0,0,.2);transition:transform .2s,box-shadow .2s;cursor:pointer;border:none;}
+  .btn-main:hover{transform:translateY(-3px);box-shadow:0 14px 40px rgba(0,0,0,.25);}
+  .hero-sub{margin-top:14px;color:rgba(255,255,255,.8);font-size:13px;}
+
+  section{padding:64px 20px;}
+  .container{max-width:860px;margin:0 auto;}
+  .sec-title{font-size:clamp(22px,4vw,34px);font-weight:800;text-align:center;margin-bottom:10px;color:#1a1a1a;}
+  .sec-sub{text-align:center;color:#666;font-size:16px;margin-bottom:44px;max-width:600px;margin-left:auto;margin-right:auto;}
+
+  .vant{background:#FFF8F0;}
+  .vant-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:22px;}
+  .vant-card{background:#fff;border-radius:16px;padding:26px 22px;display:flex;gap:16px;align-items:flex-start;box-shadow:0 2px 16px rgba(255,107,0,.08);border-left:4px solid #FF6B00;}
+  .vant-card .icon{font-size:26px;flex-shrink:0;}
+  .vant-card h4{font-size:15px;font-weight:700;margin-bottom:4px;color:#1a1a1a;}
+  .vant-card p{font-size:13.5px;color:#555;line-height:1.5;}
+
+  .entrega-list{display:flex;flex-direction:column;gap:16px;}
+  .entrega-item{background:#fff;border:2px solid #FFE0C0;border-radius:14px;padding:22px 26px;display:flex;gap:18px;align-items:flex-start;}
+  .entrega-item .num{background:linear-gradient(135deg,#FF6B00,#FF9A00);color:#fff;font-family:'Montserrat',sans-serif;font-weight:800;font-size:18px;width:44px;height:44px;border-radius:50%;display:flex;align-items:center;justify-content:center;flex-shrink:0;}
+  .entrega-item h4{font-size:16px;font-weight:700;color:#FF6B00;margin-bottom:6px;}
+  .entrega-item ul{padding-left:16px;color:#555;font-size:14px;line-height:1.7;}
+
+  .paraquem{background:linear-gradient(135deg,#1a1a2e,#16213e);}
+  .paraquem .sec-title{color:#fff;}
+  .paraquem .sec-sub{color:#aaa;}
+  .pq-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px;}
+  .pq-item{background:rgba(255,255,255,.06);border:1px solid rgba(255,107,0,.3);border-radius:14px;padding:20px;display:flex;gap:14px;align-items:flex-start;}
+  .pq-item .ic{font-size:22px;}
+  .pq-item p{color:#ddd;font-size:14px;line-height:1.5;}
+
+  .bonus{background:#FFF8F0;}
+  .bonus-title-box{background:linear-gradient(135deg,#FF6B00,#FFD000);border-radius:14px;padding:22px;text-align:center;margin-bottom:32px;}
+  .bonus-title-box h2{color:#fff;font-size:clamp(20px,3vw,28px);font-weight:900;}
+  .bonus-title-box p{color:rgba(255,255,255,.9);font-size:15px;margin-top:6px;}
+  .bonus-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:18px;}
+  .bonus-card{background:#fff;border-radius:14px;padding:22px;box-shadow:0 2px 16px rgba(255,107,0,.1);position:relative;border-top:4px solid #FF6B00;}
+  .bonus-card .gift{font-size:28px;margin-bottom:10px;}
+  .bonus-card h4{font-size:15px;font-weight:700;color:#1a1a1a;margin-bottom:6px;}
+  .bonus-card p{font-size:13px;color:#666;line-height:1.5;margin-bottom:10px;}
+  .bonus-card .valor{font-size:12px;color:#FF6B00;font-weight:700;background:#FFF0E0;padding:4px 10px;border-radius:20px;display:inline-block;}
+
+  .garantia-box{background:#fff;border:3px solid #FF6B00;border-radius:20px;padding:36px;max-width:620px;margin:0 auto;text-align:center;}
+  .garantia-box .icon{font-size:64px;margin-bottom:16px;}
+  .garantia-box h3{font-size:24px;font-weight:800;color:#FF6B00;margin-bottom:12px;}
+  .garantia-box p{color:#555;font-size:15px;line-height:1.7;}
+
+  .oferta{background:linear-gradient(135deg,#FF6B00,#FF9A00);}
+  .oferta .sec-title{color:#fff;}
+  .oferta-box{background:#fff;border-radius:20px;padding:36px 32px;max-width:640px;margin:0 auto;box-shadow:0 10px 50px rgba(0,0,0,.2);}
+  .oferta-lista{list-style:none;margin-bottom:28px;}
+  .oferta-lista li{padding:8px 0;border-bottom:1px solid #f0f0f0;font-size:15px;display:flex;gap:10px;align-items:center;color:#333;}
+  .oferta-lista li:last-child{border:none;}
+  .oferta-lista li .ck{color:#FF6B00;font-size:18px;font-weight:700;}
+  .preco-box{text-align:center;margin-bottom:24px;}
+  .preco-de{font-size:14px;color:#999;text-decoration:line-through;}
+  .preco-por{font-size:48px;font-weight:900;font-family:'Montserrat',sans-serif;color:#FF6B00;line-height:1;}
+  .preco-parc{font-size:13px;color:#888;margin-top:4px;}
+  .preco-econ{display:inline-block;background:#FF6B00;color:#fff;font-size:13px;font-weight:700;padding:5px 14px;border-radius:20px;margin-top:8px;}
+  .btn-compra{display:block;background:linear-gradient(135deg,#FF6B00,#FF9A00);color:#fff;font-family:'Montserrat',sans-serif;font-weight:800;font-size:18px;padding:20px;border-radius:50px;text-align:center;text-decoration:none;box-shadow:0 6px 24px rgba(255,107,0,.4);transition:transform .2s;cursor:pointer;border:none;width:100%;}
+  .btn-compra:hover{transform:translateY(-3px);}
+  .pagamentos{display:flex;justify-content:center;gap:10px;margin-top:14px;flex-wrap:wrap;}
+  .pagamentos span{background:#f5f5f5;font-size:12px;color:#555;padding:5px 12px;border-radius:20px;font-weight:600;}
+
+  .faq{background:#FFF8F0;}
+  .faq-item{background:#fff;border-radius:12px;margin-bottom:12px;overflow:hidden;box-shadow:0 2px 8px rgba(0,0,0,.05);}
+  .faq-q{padding:18px 22px;font-weight:700;font-size:15px;color:#1a1a1a;cursor:pointer;display:flex;justify-content:space-between;align-items:center;user-select:none;}
+  .faq-q .arr{color:#FF6B00;font-size:18px;transition:transform .3s;}
+  .faq-a{padding:0 22px 16px;color:#555;font-size:14px;line-height:1.7;display:none;}
+  .faq-item.open .faq-a{display:block;}
+  .faq-item.open .arr{transform:rotate(180deg);}
+
+  footer{background:#1a1a1a;color:#888;text-align:center;padding:28px 20px;font-size:13px;}
+  footer span{color:#FF6B00;}
+</style>
+</head>
+<body>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="container">
+    <div class="badge">☕ Para Mães e Pais Ocupados</div>
+    <h1>Seu Filho Come Bem na Airfryer em <span>10 Minutos</span><br>Sem Culpa, Sem Stress</h1>
+    <p>Receitas rápidas na airfryer, cardápios inteligentes e lanches saudáveis que seu filho realmente come — tudo entregue em PDF pronto pra usar.</p>
+    <div class="hero-sub">✅ Acesso imediato &nbsp;&nbsp; 📱 Funciona no celular &nbsp;&nbsp; 🔒 Compra segura</div>
+  </div>
+</section>
+
+<!-- VANTAGENS -->
+<section class="vant">
+  <div class="container">
+    <h2 class="sec-title">Por que esse material vai mudar seu café da manhã</h2>
+    <p class="sec-sub">Tudo pensado pra funcionar na correria do dia a dia real</p>
+    <div class="vant-grid">
+      <div class="vant-card"><div class="icon">📋</div><div><h4>200+ receitas para airfryer</h4><p>Prepare de forma rápida e prática, com qualidade de comida feita com carinho.</p></div></div>
+      <div class="vant-card"><div class="icon">📅</div><div><h4>Cardápios prontos pra semana</h4><p>Não precisa pensar no que fazer segunda, terça, quarta… já está tudo planejado.</p></div></div>
+      <div class="vant-card"><div class="icon">🛒</div><div><h4>Listas de compras econômicas</h4><p>Ingredientes baratos que estão em qualquer mercado. Sem desperdício.</p></div></div>
+      <div class="vant-card"><div class="icon">👣</div><div><h4>Passo a passo simples</h4><p>Tão fácil que até quem não cozinha consegue. Sem termos complicados.</p></div></div>
+      <div class="vant-card"><div class="icon">⚡</div><div><h4>Acesso imediato</h4><p>Recebe no WhatsApp e e-mail na hora. Sem esperar entrega.</p></div></div>
+      <div class="vant-card"><div class="icon">😌</div><div><h4>Rotina organizada de verdade</h4><p>Sem correria, sem stress, com receitas que realmente funcionam.</p></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ENTREGÁVEIS -->
+<section>
+  <div class="container">
+    <h2 class="sec-title">Tudo que você vai receber</h2>
+    <p class="sec-sub">Um pacote completo pra transformar sua rotina alimentar</p>
+    <div class="entrega-list">
+      <div class="entrega-item"><div class="num">1</div><div><h4>Guia Prático de Alimentação Infantil Saudável</h4><ul><li>O que seu filho precisa comer todos os dias</li><li>Como montar pratos equilibrados sem complicação</li><li>A verdade sobre nutrição (sem pseudociência)</li></ul></div></div>
+      <div class="entrega-item"><div class="num">2</div><div><h4>200+ Receitas Rápidas Otimizadas para Airfryer</h4><ul><li>Café da manhã que tira sua culpa</li><li>Lanches que seu filho pede pra repetir</li><li>Ingredientes reais, preços reais, tempo real</li></ul></div></div>
+      <div class="entrega-item"><div class="num">3</div><div><h4>Cardápios Semanais Prontos</h4><ul><li>Segunda a domingo: café, lanche e janta planejados</li><li>Sem repetição chata, com combinações que funcionam</li></ul></div></div>
+      <div class="entrega-item"><div class="num">4</div><div><h4>Listas Inteligentes de Compras</h4><ul><li>Organizadas por corredor do supermercado</li><li>Economize até R$40 por semana</li><li>Com substituições quando faltar algum ingrediente</li></ul></div></div>
+      <div class="entrega-item"><div class="num">5</div><div><h4>Sugestões de Combinações Práticas</h4><ul><li>O que combina com o quê</li><li>Pratos que você monta rápido, com ideias que funcionam</li></ul></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- PARA QUEM É -->
+<section class="paraquem">
+  <div class="container">
+    <h2 class="sec-title">Esse material é pra você se…</h2>
+    <p class="sec-sub">Você se reconhece em algum desses cenários?</p>
+    <div class="pq-grid">
+      <div class="pq-item"><div class="ic">⏰</div><p>Você acorda corrido e não sabe o que dar pro seu filho comer</p></div>
+      <div class="pq-item"><div class="ic">🥦</div><p>Quer dar comida saudável mas não tem 1 hora pra cozinhar</p></div>
+      <div class="pq-item"><div class="ic">😤</div><p>Seu filho é seletivo e você já perdeu a paciência com isso</p></div>
+      <div class="pq-item"><div class="ic">💔</div><p>Você sente culpa toda vez que vê ele comendo besteira</p></div>
+      <div class="pq-item"><div class="ic">📆</div><p>Quer organizar a semana de alimentação uma vez só e pronto</p></div>
+      <div class="pq-item"><div class="ic">❤️</div><p>Ama seu filho e quer fazer certo — mas sem virar circo</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- BÔNUS -->
+<section class="bonus">
+  <div class="container">
+    <div class="bonus-title-box">
+      <h2>🎁 7 Bônus que sua rotina inteira vai agradecer</h2>
+      <p>Incluídos sem custo extra na sua compra hoje</p>
+    </div>
+    <div class="bonus-grid">
+      <div class="bonus-card"><div class="gift">🍕</div><h4>Pãezinhos e Pizzas Saudáveis</h4><p>Versões mais leves dos alimentos que seu filho mais ama. Sem açúcar refinado, sem culpa.</p><span class="valor">Valor: R$27</span></div>
+      <div class="bonus-card"><div class="gift">🧊</div><h4>Congelamento Inteligente</h4><p>Congela no domingo, aquece em minutos toda semana. Rotina organizada de verdade.</p><span class="valor">Valor: R$27</span></div>
+      <div class="bonus-card"><div class="gift">🌿</div><h4>Receitas para Alergias</h4><p>Alergia a leite, ovo, soja? Tem receita gostosa e segura pra isso. Testado e aprovado.</p><span class="valor">Valor: R$27</span></div>
+      <div class="bonus-card"><div class="gift">🍫</div><h4>Doces Gostosos e Saudáveis</h4><p>Seu filho pede doce? Chocolate, morango, banana — receitas que ele ama, sem culpa.</p><span class="valor">Valor: R$27</span></div>
+      <div class="bonus-card"><div class="gift">🍽️</div><h4>Manual Anti-Seletividade</h4><p>Como fazer seu filho aceitar alimentos novos sem brigas. Técnicas que funcionam.</p><span class="valor">Valor: R$27</span></div>
+      <div class="bonus-card"><div class="gift">🧃</div><h4>Suquinhos Naturais Rápidos</h4><p>Sucos que levam poucos minutos e trazem energia pra toda a manhã.</p><span class="valor">Valor: R$27</span></div>
+      <div class="bonus-card"><div class="gift">🎒</div><h4>Montagem de Lancheiras</h4><p>Lancheira variada, bonita e saudável — pronta em minutos toda segunda-feira.</p><span class="valor">Valor: R$27</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- GARANTIA -->
+<section>
+  <div class="container">
+    <h2 class="sec-title">Risco Zero. Você tem 7 dias para decidir.</h2>
+    <p class="sec-sub">Nossa garantia incondicional</p>
+    <div class="garantia-box">
+      <div class="icon">🛡️</div>
+      <h3>Garantia de 7 Dias</h3>
+      <p>Se depois de 7 dias você achar que o guia não facilitou sua rotina como esperava — as receitas não funcionam, seu filho não se adapta, ou simplesmente não valeu a pena — você pede o reembolso.<br><br><strong>Sem complicação. Sem burocracia. Sem perguntas chatas.</strong><br><br>O risco fica 100% comigo. Você só sai ganhando.</p>
+    </div>
+  </div>
+</section>
+
+<!-- OFERTA -->
+<section class="oferta">
+  <div class="container">
+    <h2 class="sec-title" style="margin-bottom:32px;">Tudo que você leva hoje</h2>
+    <div class="oferta-box">
+      <ul class="oferta-lista">
+        <li><span class="ck">✓</span> Guia completo de alimentação infantil saudável</li>
+        <li><span class="ck">✓</span> 200+ receitas rápidas na airfryer</li>
+        <li><span class="ck">✓</span> Cardápios prontos pra toda a semana</li>
+        <li><span class="ck">✓</span> Listas de compras econômicas</li>
+        <li><span class="ck">✓</span> 🎁 Bônus 1: Pãezinhos e pizzas saudáveis</li>
+        <li><span class="ck">✓</span> 🎁 Bônus 2: Congelamento inteligente</li>
+        <li><span class="ck">✓</span> 🎁 Bônus 3: Receitas para alergias</li>
+        <li><span class="ck">✓</span> 🎁 Bônus 4: Doces sem culpa</li>
+        <li><span class="ck">✓</span> 🎁 Bônus 5: Anti-seletividade alimentar</li>
+        <li><span class="ck">✓</span> 🎁 Bônus 6: Suquinhos naturais rápidos</li>
+        <li><span class="ck">✓</span> 🎁 Bônus 7: Montagem de lancheiras</li>
+      </ul>
+      <div class="preco-box">
+        <div class="preco-de">Valor total: R$216,90 &nbsp;|&nbsp; De: R$57,90</div>
+        <div class="preco-por">R$27,90</div>
+        <div class="preco-parc">ou 6x de R$5,48 no cartão</div>
+        <div class="preco-econ">🔥 Você economiza R$30,00</div>
+      </div>
+      <button class="btn-compra">🔥 QUERO ACESSO AGORA — CAFÉ DA MANHÃ PRONTO</button>
+      <div class="pagamentos">
+        <span>💳 Cartão</span>
+        <span>📱 Pix</span>
+        <span>🧾 Boleto</span>
+        <span>🔒 Compra 100% segura</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section class="faq">
+  <div class="container">
+    <h2 class="sec-title">Perguntas Frequentes</h2>
+    <p class="sec-sub">Tirando as dúvidas mais comuns</p>
+    <div class="faq-item">
+      <div class="faq-q">❓ As receitas são rápidas mesmo? <span class="arr">▼</span></div>
+      <div class="faq-a">Sim. Desenvolvidas para você preparar de forma ágil no AIFlyer ou fogão. Tudo testado e validado.</div>
+    </div>
+    <div class="faq-item">
+      <div class="faq-q">❓ Funciona para crianças alérgicas? <span class="arr">▼</span></div>
+      <div class="faq-a">Sim. Você recebe um bônus exclusivo com receitas adaptadas para alergias comuns (leite, ovo, soja, amendoim).</div>
+    </div>
+    <div class="faq-item">
+      <div class="faq-q">❓ Preciso saber cozinhar? <span class="arr">▼</span></div>
+      <div class="faq-a">Não. As receitas têm passo a passo bem simples. Se você consegue fazer um bolo de caixa, consegue fazer isso.</div>
+    </div>
+    <div class="faq-item">
+      <div class="faq-q">❓ Os ingredientes são caros? <span class="arr">▼</span></div>
+      <div class="faq-a">Não. A ideia é usar ingredientes baratos e de fácil acesso. Você ainda recebe listas de compras econômicas para economizar mais.</div>
+    </div>
+    <div class="faq-item">
+      <div class="faq-q">❓ Como funciona o acesso? <span class="arr">▼</span></div>
+      <div class="faq-a">Você paga → recebe os dados de acesso no WhatsApp e e-mail → entra na área de membros → baixa os PDFs → pronto, pode começar hoje mesmo.</div>
+    </div>
+    <div class="faq-item">
+      <div class="faq-q">❓ Posso acessar no celular? <span class="arr">▼</span></div>
+      <div class="faq-a">Sim. Tudo em PDF, funciona em qualquer lugar, qualquer hora, em qualquer dispositivo.</div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA FINAL -->
+<section style="background:linear-gradient(135deg,#FF6B00,#FFD000);padding:60px 20px;text-align:center;">
+  <div class="container">
+    <h2 style="color:#fff;font-size:clamp(22px,4vw,36px);font-weight:900;margin-bottom:14px;">Pronto pra transformar o café da manhã da sua família?</h2>
+    <p style="color:rgba(255,255,255,.9);font-size:16px;margin-bottom:28px;">Acesso imediato · 7 dias de garantia · Sem risco nenhum</p>
+    <button class="btn-main">🔥 QUERO ACESSO AGORA — R$27,90</button>
+    <p style="color:rgba(255,255,255,.75);margin-top:14px;font-size:13px;">🔒 Pagamento seguro · Cartão, Pix ou Boleto</p>
+  </div>
+</section>
+
+<footer>
+  <p>© 2025 Café da Manhã Rápido · Todos os direitos reservados</p>
+  <p style="margin-top:6px;font-size:12px;">Dúvidas? Fale com a gente no <span>WhatsApp</span></p>
+</footer>
+
+<script>
+  document.querySelectorAll('.faq-q').forEach(q=>{
+    q.addEventListener('click',()=>{
+      q.parentElement.classList.toggle('open');
+    });
+  });
+</script>
+</body>
+</html>
